@@ -102,26 +102,6 @@
 
   .tip-line{ margin-top: 28px; display:flex; align-items:center; gap: 16px; flex-wrap: wrap; }
 
-  .tool-banner{ background: var(--blue); color: var(--paper); border-radius: 6px; padding: 4px 14px; display:inline-block; font-family:'IBM Plex Mono', monospace; font-size: 12px; font-weight:600; letter-spacing:0.06em; text-transform: uppercase; margin-bottom: 20px; }
-  .tool-card{ margin-top: 32px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 28px; }
-  .tool-keybox{ background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; margin-bottom: 20px; font-size: 13px; color: var(--ink-soft); }
-  .tool-keybox a{ color: var(--teal); font-weight: 600; }
-  .tool-keybox input{ width: 100%; margin-top: 10px; padding: 10px; font-size: 13px; font-family: 'IBM Plex Mono', monospace; border: 1px solid var(--line); border-radius: 4px; background:#fff; }
-  .tool-card textarea{ width: 100%; font-size: 14px; font-family: 'Public Sans', sans-serif; padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); resize: vertical; }
-  .tool-row{ display:flex; gap: 10px; margin: 12px 0 6px; flex-wrap: wrap; }
-  .tool-row .btn{ padding: 11px 20px; font-size: 12.5px; }
-  #translator-results{ margin-top: 20px; }
-  .result-card{ background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 4px; padding: 22px; }
-  .result-tag{ font-family:'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); font-weight:600; margin-bottom: 8px; }
-  .result-headline{ font-size: 19px; font-weight: 800; margin-bottom: 16px; line-height: 1.3; }
-  .result-field{ margin-bottom: 14px; }
-  .result-field:last-child{ margin-bottom: 0; }
-  .result-field .label{ font-family:'IBM Plex Mono', monospace; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); margin-bottom: 4px; }
-  .result-field .value{ font-size: 14.5px; color: var(--ink); }
-  .result-error{ color: var(--coral); font-size: 13.5px; font-weight: 600; }
-  .result-muted{ color: var(--ink-soft); font-size: 13.5px; }
-  .verify-note{ margin-top:16px; font-size:12.5px; color: var(--ink-soft); background: var(--paper); border:1px solid var(--line); border-left: 4px solid var(--sun); border-radius:4px; padding:12px 14px; }
-
   .glossary-grid{ display:grid; grid-template-columns: 1fr; gap: 14px; margin-top: 30px; }
   .glossary-item{ background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px 20px; border-left: 6px solid var(--sun); }
   .glossary-item .term{ font-weight:800; font-size:16px; margin-bottom:4px; }
@@ -153,7 +133,6 @@
     <div class="topnav-links">
       <a href="#about">About</a>
       <a href="#election-watch">Candidates</a>
-      <a href="#translator">Agenda Translator</a>
       <a href="#glossary">Glossary</a>
       <a href="#vote">How to Vote</a>
       <a href="#street-level">Street Level</a>
@@ -252,30 +231,6 @@
 
 <div class="paint-bar thin"></div>
 
-<section id="translator">
-  <div class="tool-banner">Try it yourself</div>
-  <div class="section-label">// AGENDA TRANSLATOR</div>
-  <h2 class="section-title">Paste an agenda. Get plain English.</h2>
-  <p class="lede">Council agendas are public, dense, and written for lawyers. Drop in a clause from any small town or city's agenda or minutes and this tool breaks it down: what's being decided, why it matters, and how to weigh in.</p>
-
-  <div class="tool-card">
-    <div class="tool-keybox">
-      This tool calls Claude directly from your browser, so it needs an Anthropic API key to run. Get one at
-      <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> — it's used only in your browser and never stored or sent anywhere else.
-      <input id="apiKey" type="password" placeholder="sk-ant-...">
-    </div>
-    <textarea id="agendaInput" rows="6" placeholder="Paste a council agenda item or clause here, e.g. from a Fort Erie council meeting minutes PDF..."></textarea>
-    <div class="tool-row">
-      <button class="btn btn-primary" id="translateBtn">Translate agenda item</button>
-      <button class="btn btn-ghost" id="sampleBtn">Use sample</button>
-    </div>
-    <div id="translator-results"></div>
-    <div class="verify-note">This is an AI-assisted translation, not legal advice. Always check the original agenda or minutes before acting on a decision, especially anything involving a deadline, dollar amount, or legal threshold.</div>
-  </div>
-</section>
-
-<div class="paint-bar thin"></div>
-
 <section id="glossary">
   <div class="section-label">// GLOSSARY</div>
   <h2 class="section-title">The words council uses.</h2>
@@ -357,62 +312,6 @@
   <div class="foot-brand">curbside<span class="hi">policy</span></div>
   <div class="foot-meta">Ontario, Canada &middot; Est. 2026</div>
 </footer>
-
-<script>
-const sampleAgendaText = "THAT Report CDS-2026-14 respecting a proposed Zoning By-law Amendment to permit a reduction in the minimum rear yard setback from 7.5 metres to 4.2 metres for the lands municipally known as 88 Central Avenue, BE RECEIVED, and further THAT By-law 2026-091 BE ENACTED accordingly.";
-document.getElementById('sampleBtn').onclick = () => { document.getElementById('agendaInput').value = sampleAgendaText; };
-
-async function translateAgenda() {
-  const text = document.getElementById('agendaInput').value.trim();
-  const key = document.getElementById('apiKey').value.trim();
-  const town = 'Fort Erie';
-  const results = document.getElementById('translator-results');
-  if (!text) return;
-  if (!key) {
-    results.innerHTML = '<p class="result-error">Enter your Anthropic API key above first.</p>';
-    return;
-  }
-  results.innerHTML = '<p class="result-muted">Translating...</p>';
-  try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": key,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true"
-      },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-6",
-        max_tokens: 1000,
-        messages: [{
-          role: "user",
-          content: "You translate dense municipal council agenda language into plain, youth-accessible English for a Niagara Region resident. Municipality: " + town + ". Respond with ONLY raw JSON, no markdown fences, no preamble. Schema: {\"headline\": string (under 12 words, plain language), \"whats_decided\": string (1-2 sentences), \"why_it_matters\": string (1-2 sentences, resident-focused), \"how_to_weigh_in\": string (1 sentence, practical)}. Agenda text: " + text
-        }]
-      })
-    });
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(errText);
-    }
-    const data = await response.json();
-    let raw = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-    raw = raw.replace(/```json|```/g, '').trim();
-    const parsed = JSON.parse(raw);
-    results.innerHTML = `
-      <div class="result-card">
-        <div class="result-tag">plain language</div>
-        <div class="result-headline">${parsed.headline}</div>
-        <div class="result-field"><div class="label">what's being decided</div><div class="value">${parsed.whats_decided}</div></div>
-        <div class="result-field"><div class="label">why it matters to you</div><div class="value">${parsed.why_it_matters}</div></div>
-        <div class="result-field"><div class="label">how to weigh in</div><div class="value">${parsed.how_to_weigh_in}</div></div>
-      </div>`;
-  } catch (e) {
-    results.innerHTML = '<p class="result-error">Could not translate that clause. Check your API key, or try shortening the text.</p>';
-  }
-}
-document.getElementById('translateBtn').onclick = translateAgenda;
-</script>
 
 </body>
 </html>
