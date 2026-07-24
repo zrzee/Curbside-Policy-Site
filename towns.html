@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curbside Policy — Towns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal: #12A594; --coral: #FF6B4A; --blue: #2E7DD1; --sun: #FFC53D;
+    --ink: #14181C; --ink-soft: #4E5560; --paper: #FAF8F3; --line: rgba(20,24,28,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background: var(--paper); color: var(--ink); font-family: 'Public Sans', sans-serif; line-height: 1.55; }
+  .wrap{ max-width: 1000px; margin: 0 auto; padding: 56px 28px; }
+  .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; font-weight: 600; }
+  h1{ font-family:'Public Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 16px; line-height: 1.1; }
+  .lede{ font-size: 17px; max-width: 620px; color: var(--ink-soft); margin-bottom: 40px; }
+  .town-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .town-card{ background:#fff; border:1px solid var(--line); border-radius:6px; padding:22px; border-left: 6px solid var(--line); display:flex; flex-direction:column; gap:8px; }
+  .town-card.active{ border-left-color: var(--coral); }
+  .town-card.covered{ border-left-color: var(--teal); }
+  .town-card.coming_soon{ opacity: 0.72; }
+  .town-name{ font-size: 18px; font-weight: 800; }
+  .town-status{ font-family:'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .town-status.active{ color: var(--coral); }
+  .town-status.covered{ color: var(--teal); }
+  .town-status.coming_soon{ color: var(--ink-soft); }
+  .town-meta{ font-size: 13.5px; color: var(--ink-soft); }
+  .town-link{ font-family:'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); text-decoration: none; font-weight: 600; margin-top: 8px; }
+  .town-link.disabled{ color: var(--ink-soft); pointer-events:none; }
+  .legend{ display:flex; gap:20px; margin-top:32px; flex-wrap:wrap; font-size:12.5px; color: var(--ink-soft); font-family:'IBM Plex Mono', monospace; }
+  .legend span{ display:flex; align-items:center; gap:6px; }
+  .dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .load-error{ background:#fff; border:1px solid var(--line); border-left:6px solid var(--coral); border-radius:6px; padding:20px; font-size:14px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">// NIAGARA REGION, TOWN BY TOWN</div>
+  <h1>Every town, one election.</h1>
+  <p class="lede">Niagara Region's lower-tier municipalities all vote this October. Coverage starts in Fort Erie and expands from there — here's where each town stands right now.</p>
+
+  <div class="town-grid" id="townGrid">
+    <p style="color:var(--ink-soft);font-size:14px">Loading town data...</p>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:var(--coral)"></span>Active coverage</span>
+    <span><span class="dot" style="background:var(--teal)"></span>Fully covered</span>
+    <span><span class="dot" style="background:var(--line)"></span>Coming soon</span>
+  </div>
+</div>
+
+<script>
+const STATUS_LABEL = {
+  active: "Active coverage",
+  covered: "Fully covered",
+  coming_soon: "Coming soon"
+};
+
+function townMeta(town) {
+  if (town.election_status === "coming_soon") {
+    const date = new Date(town.nominations_close).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' });
+    return `Nominations open until ${date}`;
+  }
+  const contested = town.seats.filter(s => s.contested).length;
+  const totalCandidates = town.seats.reduce((sum, s) => sum + s.candidates.length, 0);
+  return `${contested} contested race${contested === 1 ? '' : 's'} · ${totalCandidates} candidate profile${totalCandidates === 1 ? '' : 's'} in progress`;
+}
+
+function renderTownCard(town) {
+  const status = town.election_status;
+  const isComingSoon = status === "coming_soon";
+  return `
+    <div class="town-card ${status}">
+      <div class="town-status ${status}">${STATUS_LABEL[status] || status}</div>
+      <div class="town-name">${town.name}</div>
+      <div class="town-meta">${townMeta(town)}</div>
+      <a class="town-link ${isComingSoon ? 'disabled' : ''}" href="${isComingSoon ? '#' : '#' + town.slug}">
+        ${isComingSoon ? 'Coverage starting soon' : 'View ' + town.name + ' coverage →'}
+      </a>
+    </div>`;
+}
+
+function renderSuggestCard() {
+  return `
+    <div class="town-card coming_soon">
+      <div class="town-status coming_soon">Suggest this town</div>
+      <div class="town-name">Somewhere else in Niagara?</div>
+      <div class="town-meta">Tell us which town to cover next.</div>
+      <a class="town-link" href="mailto:hello@curbsidepolicy.ca?subject=Cover my town">Suggest a town →</a>
+    </div>`;
+}
+
+async function loadTowns() {
+  const grid = document.getElementById('townGrid');
+  try {
+    const response = await fetch('data.json');
+    if (!response.ok) throw new Error('File not found');
+    const data = await response.json();
+    grid.innerHTML = data.towns.map(renderTownCard).join('') + renderSuggestCard();
+  } catch (e) {
+    grid.innerHTML = `<div class="load-error">Could not load data.json. Make sure that file sits in the same folder as this page, then reload.</div>` + renderSuggestCard();
+  }
+}
+loadTowns();
+</script>
+</body>
+</html>

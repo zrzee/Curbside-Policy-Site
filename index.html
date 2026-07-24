@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curbside Policy — Small Town &amp; City Election Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal: #12A594;
+    --coral: #FF6B4A;
+    --blue: #2E7DD1;
+    --sun: #FFC53D;
+    --ink: #14181C;
+    --ink-soft: #4E5560;
+    --paper: #FAF8F3;
+    --line: rgba(20,24,28,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background: var(--paper); color: var(--ink); font-family: 'Public Sans', sans-serif; line-height: 1.55; }
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+
+  .paint-bar{ height: 12px; width: 100%; display:flex; }
+  .paint-bar span{ flex:1; }
+  .paint-bar .c1{ background: var(--coral); }
+  .paint-bar .c2{ background: var(--sun); }
+  .paint-bar .c3{ background: var(--blue); }
+  .paint-bar .c4{ background: var(--teal); }
+  .paint-bar.thin{ height: 6px; }
+
+  nav.topnav{ position: sticky; top: 0; z-index: 10; background: rgba(250,248,243,0.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav-inner{ max-width: 1000px; margin: 0 auto; padding: 16px 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .topnav-logo{ font-family:'Public Sans', sans-serif; font-weight:800; font-size:17px; color:var(--ink); }
+  .topnav-logo .hi{ color: var(--coral); }
+  .topnav-links{ display:flex; gap: 20px; flex-wrap: wrap; }
+  .topnav-links a{ font-family:'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing:0.04em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; font-weight:600; }
+  .topnav-links a:hover{ color: var(--teal); }
+  @media (max-width: 640px){ .topnav-links{ gap:12px; } .topnav-links a{ font-size:10.5px; } }
+
+  header.hero{ position: relative; overflow: hidden; }
+  .hero-inner{ max-width: 1000px; margin: 0 auto; padding: 80px 28px 56px; text-align: left; }
+  .logo{ font-family:'Public Sans', sans-serif; font-weight:800; line-height:0.95; margin-bottom:32px; }
+  .logo .l1{ font-size: 20px; color: var(--teal); display:block; }
+  .logo .l2{ font-size: 30px; color: var(--ink); display:block; margin-top:2px; }
+
+  .eyebrow{ display:inline-flex; align-items:center; gap:10px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--line); padding: 6px 12px; border-radius: 2px; background: #fff; margin-bottom: 26px; }
+  .eyebrow::before{ content:""; width: 8px; height: 8px; background: var(--coral); border-radius:50%; display:inline-block; }
+
+  h1.title{ font-size: clamp(38px, 6.4vw, 64px); line-height: 1.06; color: var(--ink); font-weight: 800; }
+  h1.title .hi{ color: var(--coral); }
+  .tagline{ font-size: clamp(17px, 2.1vw, 21px); max-width: 680px; margin-top: 22px; color: var(--ink-soft); font-weight: 500; }
+  .tagline strong{ color: var(--ink); font-weight: 700; }
+
+  .hero-cta{ margin-top: 34px; display:flex; gap: 16px; flex-wrap: wrap; align-items:center; }
+  .btn{ font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 14px 24px; border: 2px solid var(--ink); display:inline-block; transition: transform 0.15s ease; border-radius:4px; cursor:pointer; }
+  .btn:hover{ transform: translate(-2px,-2px); }
+  .btn-primary{ background: var(--sun); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .btn-primary:hover{ box-shadow: 6px 6px 0 var(--ink); }
+  .btn-ghost{ background: transparent; color: var(--ink); }
+
+  section{ max-width: 1000px; margin: 0 auto; padding: 64px 28px; }
+  .section-label{ font-family:'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; font-weight: 600; }
+  h2.section-title{ font-family:'Public Sans', sans-serif; font-weight: 800; font-size: clamp(26px, 4vw, 38px); margin-bottom: 20px; line-height: 1.1; color: var(--ink); }
+  .lede{ font-size: 18px; max-width: 680px; color: var(--ink-soft); }
+
+  .about-grid{ display:grid; grid-template-columns: 1fr; gap: 20px; margin-top: 36px; }
+  .about-card{ background: #fff; border: 1px solid var(--line); padding: 24px; border-left: 6px solid var(--teal); border-radius: 4px; }
+  .about-card p{ color: var(--ink-soft); font-size: 15px; }
+  .about-card h3{ font-size: 16.5px; margin-bottom: 8px; font-weight: 700; }
+
+  .format-list{ margin-top: 36px; border-top: 1px solid var(--line); }
+  .format-item{ display:grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .format-num{ font-family:'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--sun); width: 40px; height: 40px; display:flex; align-items:center; justify-content:center; border-radius: 8px; }
+  .format-item h4{ font-size: 17px; margin-bottom: 6px; font-weight: 700; }
+  .format-item p{ color: var(--ink-soft); font-size: 14.5px; }
+
+  .issue-card{ margin-top: 32px; background: #fff; border: 1px solid var(--line); position: relative; border-radius: 6px; overflow:hidden; }
+  .issue-stamp{ position: absolute; top: 22px; right: 22px; border: 2px solid var(--coral); color: var(--coral); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 10px; border-radius: 4px; font-weight: 600; }
+  .issue-body{ padding: 30px; }
+  .issue-meta{ font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .issue-title{ font-size: clamp(20px, 2.6vw, 27px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; max-width: 560px; }
+  .issue-excerpt{ color: var(--ink-soft); font-size: 15px; max-width: 620px; margin-bottom: 18px; }
+  .issue-link{ font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--teal); text-decoration: none; font-weight: 600; border-bottom: 2px solid var(--teal); padding-bottom: 2px; }
+
+  .election-banner{ background: var(--sun); border-radius: 6px; padding: 4px 14px; display:inline-block; font-family:'IBM Plex Mono', monospace; font-size: 12px; font-weight:600; letter-spacing:0.06em; text-transform: uppercase; color: var(--ink); margin-bottom: 20px; }
+  .election-grid{ display:grid; grid-template-columns: 1fr; gap: 16px; margin-top: 30px; }
+  .election-card{ background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 24px; border-left: 6px solid var(--coral); }
+  .election-card.blue{ border-left-color: var(--blue); }
+  .election-card.teal{ border-left-color: var(--teal); }
+  .election-card h3{ font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .election-card p{ color: var(--ink-soft); font-size: 14.5px; margin-bottom: 10px; }
+  .election-card .tag{ font-family:'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); font-weight:600; }
+
+  .spotlight-grid{ display:grid; grid-template-columns: 1fr; gap: 16px; margin-top: 30px; }
+  .spotlight-card{ background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 24px; display:flex; flex-direction:column; gap: 6px; }
+  .spotlight-card .tag{ font-family:'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); font-weight:600; }
+  .spotlight-card h3{ font-size: 18px; font-weight: 800; }
+  .spotlight-card p{ color: var(--ink-soft); font-size: 14.5px; }
+  .spotlight-banner{ background: var(--teal); color: var(--paper); border-radius: 6px; padding: 4px 14px; display:inline-block; font-family:'IBM Plex Mono', monospace; font-size: 12px; font-weight:600; letter-spacing:0.06em; text-transform: uppercase; margin-bottom: 20px; }
+
+  .tip-line{ margin-top: 28px; display:flex; align-items:center; gap: 16px; flex-wrap: wrap; }
+
+  .tool-banner{ background: var(--blue); color: var(--paper); border-radius: 6px; padding: 4px 14px; display:inline-block; font-family:'IBM Plex Mono', monospace; font-size: 12px; font-weight:600; letter-spacing:0.06em; text-transform: uppercase; margin-bottom: 20px; }
+  .tool-card{ margin-top: 32px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 28px; }
+  .tool-keybox{ background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; margin-bottom: 20px; font-size: 13px; color: var(--ink-soft); }
+  .tool-keybox a{ color: var(--teal); font-weight: 600; }
+  .tool-keybox input{ width: 100%; margin-top: 10px; padding: 10px; font-size: 13px; font-family: 'IBM Plex Mono', monospace; border: 1px solid var(--line); border-radius: 4px; background:#fff; }
+  .tool-card textarea{ width: 100%; font-size: 14px; font-family: 'Public Sans', sans-serif; padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); resize: vertical; }
+  .tool-row{ display:flex; gap: 10px; margin: 12px 0 6px; flex-wrap: wrap; }
+  .tool-row .btn{ padding: 11px 20px; font-size: 12.5px; }
+  #translator-results{ margin-top: 20px; }
+  .result-card{ background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 4px; padding: 22px; }
+  .result-tag{ font-family:'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); font-weight:600; margin-bottom: 8px; }
+  .result-headline{ font-size: 19px; font-weight: 800; margin-bottom: 16px; line-height: 1.3; }
+  .result-field{ margin-bottom: 14px; }
+  .result-field:last-child{ margin-bottom: 0; }
+  .result-field .label{ font-family:'IBM Plex Mono', monospace; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); margin-bottom: 4px; }
+  .result-field .value{ font-size: 14.5px; color: var(--ink); }
+  .result-error{ color: var(--coral); font-size: 13.5px; font-weight: 600; }
+  .result-muted{ color: var(--ink-soft); font-size: 13.5px; }
+  .verify-note{ margin-top:16px; font-size:12.5px; color: var(--ink-soft); background: var(--paper); border:1px solid var(--line); border-left: 4px solid var(--sun); border-radius:4px; padding:12px 14px; }
+
+  .glossary-grid{ display:grid; grid-template-columns: 1fr; gap: 14px; margin-top: 30px; }
+  .glossary-item{ background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px 20px; border-left: 6px solid var(--sun); }
+  .glossary-item .term{ font-weight:800; font-size:16px; margin-bottom:4px; }
+  .glossary-item .def{ font-size:14px; color: var(--ink-soft); }
+
+  .subscribe{ background: var(--ink); color: var(--paper); }
+  .subscribe .section-label{ color: var(--sun); }
+  .subscribe h2.section-title{ color: var(--paper); }
+  .subscribe .lede{ color: rgba(250,248,243,0.72); }
+  .subscribe-form{ margin-top: 30px; display:flex; gap: 12px; flex-wrap: wrap; max-width: 480px; }
+  .subscribe-form input[type="email"]{ flex: 1; min-width: 220px; background: transparent; border: 2px solid rgba(250,248,243,0.4); color: var(--paper); padding: 14px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; border-radius:4px; }
+  .subscribe-form input[type="email"]::placeholder{ color: rgba(250,248,243,0.5); }
+  .subscribe-form .btn-primary{ box-shadow: 4px 4px 0 var(--coral); border-color: var(--coral); }
+  .subscribe-note{ font-family:'IBM Plex Mono', monospace; font-size: 11.5px; color: rgba(250,248,243,0.5); margin-top: 14px; }
+
+  footer{ max-width: 1000px; margin: 0 auto; padding: 36px 28px 56px; display:flex; justify-content: space-between; align-items:center; flex-wrap: wrap; gap: 12px; }
+  footer .foot-brand{ font-family:'Public Sans', sans-serif; font-size: 17px; font-weight: 800; }
+  footer .foot-brand .hi{ color: var(--coral); }
+  footer .foot-meta{ font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); }
+
+  @media (max-width: 560px){ .hero-inner{ padding: 52px 20px 40px; } section{ padding: 46px 20px; } .format-item{ grid-template-columns: 40px 1fr; gap: 14px; } }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-logo">curbside<span class="hi">policy</span></div>
+    <div class="topnav-links">
+      <a href="#about">About</a>
+      <a href="#election-watch">Candidates</a>
+      <a href="#translator">Agenda Translator</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#vote">How to Vote</a>
+      <a href="#street-level">Street Level</a>
+      <a href="#subscribe">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="logo"><span class="l1">curbside</span><span class="l2">policy</span></div>
+    <div class="eyebrow">A SMALL TOWN &amp; CITY MUNICIPAL ELECTION GUIDE</div>
+    <h1 class="title">Know who's running <span class="hi">before</span> you vote.</h1>
+    <p class="tagline">Small towns and cities across Ontario are electing mayors and councils this October. Curbside Policy is the plain-language guide to who's running, where they stand, and what it means for the place you actually live, starting in <strong>Fort Erie</strong> and expanding town by town.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#election-watch">Meet the candidates</a>
+      <a class="btn btn-ghost" href="#subscribe">Subscribe for updates</a>
+    </div>
+  </div>
+  <div class="paint-bar"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div>
+</header>
+
+<section id="about">
+  <div class="section-label">// WHAT THIS IS</div>
+  <h2 class="section-title">City hall, translated.</h2>
+  <p class="lede">Curbside Policy tracks the municipal decisions in small towns and cities, starting in Fort Erie, that shape daily life long before they ever become a headline. Written for people who've never sat through a council meeting but should know what's in one, with a particular eye on what these decisions mean for younger residents, who are usually the least represented in the room and the most affected by what gets decided.</p>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Why municipal, and why now</h3>
+      <p>Zoning by-laws, transit budgets, and council votes decide what gets built, what it costs, and who gets a say, with almost no public attention compared to federal or provincial politics. That gap is the whole premise here.</p>
+    </div>
+    <div class="about-card">
+      <h3>Why a youth lens</h3>
+      <p>Public consultations tend to be dominated by people who already own homes and have the time to attend weekday meetings. The people who'll live longest with these decisions are often the last to hear about them. This newsletter is trying to close that gap a little.</p>
+    </div>
+  </div>
+</section>
+
+<div class="paint-bar thin"></div>
+
+<section id="format">
+  <div class="section-label">// HOW EACH ISSUE WORKS</div>
+  <h2 class="section-title">Same shape, every week.</h2>
+  <p class="lede">Every issue follows the same three-part structure, built to move you from "what's happening" to "here's what you can actually do about it."</p>
+
+  <div class="format-list">
+    <div class="format-item"><div class="format-num">01</div><div><h4>The Agenda Item</h4><p>What's actually being decided, pulled from a real council or committee agenda. Not a summary of vibes, the actual item on the table.</p></div></div>
+    <div class="format-item"><div class="format-num">02</div><div><h4>Who It Affects</h4><p>The practical, human version: renters, first-time buyers, specific neighbourhoods, specific age groups.</p></div></div>
+    <div class="format-item"><div class="format-num">03</div><div><h4>What Happens Next</h4><p>Where it stands, when it's decided, and exactly how residents can weigh in before it's finalized.</p></div></div>
+  </div>
+</section>
+
+<div class="paint-bar thin"></div>
+
+<section id="latest">
+  <div class="section-label">// ISSUE #1</div>
+  <h2 class="section-title">The latest dispatch</h2>
+  <div class="issue-card">
+    <div class="issue-stamp">Live process</div>
+    <div class="issue-body">
+      <div class="issue-meta">Fort Erie &middot; Zoning &amp; Planning</div>
+      <div class="issue-title">Fort Erie Is Rewriting the Rulebook for How It Grows, and It Might Decide Whether You Can Afford to Stay</div>
+      <p class="issue-excerpt">Fort Erie hasn't done a full review of its zoning by-law since 1990. Now it's rebuilding the rulebook and rolling out a new streamlined approval system, and the outcome could shape whether the next generation of renters and first-time buyers can actually afford to stick around.</p>
+      <a class="issue-link" href="#subscribe">Read the full issue on Substack →</a>
+    </div>
+  </div>
+</section>
+
+<div class="paint-bar thin"></div>
+
+<section id="election-watch">
+  <div class="election-banner">Fort Erie votes October 2026</div>
+  <div class="section-label">// CANDIDATE COVERAGE</div>
+  <h2 class="section-title">Meet the people on the ballot.</h2>
+  <p class="lede">Direct interviews with everyone running for mayor and council, plus check-ins with sitting members on how their term went. Same questions for every candidate, so it's an actual comparison and not a popularity contest.</p>
+
+  <div class="election-grid">
+    <div class="election-card">
+      <div class="tag">In conversation</div>
+      <h3>Sitting Down With the Mayor</h3>
+      <p>A direct conversation with Fort Erie's current mayor: what's gotten done, what hasn't, and what they'd do with another term.</p>
+    </div>
+    <div class="election-card blue">
+      <div class="tag">Council check-in</div>
+      <h3>Where Council Actually Stands</h3>
+      <p>Short interviews with sitting council members on the issues that matter most to residents right now.</p>
+    </div>
+    <div class="election-card teal">
+      <div class="tag">Meet the candidates</div>
+      <h3>Who's Running in October</h3>
+      <p>Profiles of everyone on the ballot for mayor and council this fall, in their own words. As more candidates are interviewed, we'll add a side-by-side comparison of where they stand on housing, taxes, and transit.</p>
+    </div>
+  </div>
+</section>
+
+<div class="paint-bar thin"></div>
+
+<section id="translator">
+  <div class="tool-banner">Try it yourself</div>
+  <div class="section-label">// AGENDA TRANSLATOR</div>
+  <h2 class="section-title">Paste an agenda. Get plain English.</h2>
+  <p class="lede">Council agendas are public, dense, and written for lawyers. Drop in a clause from any small town or city's agenda or minutes and this tool breaks it down: what's being decided, why it matters, and how to weigh in.</p>
+
+  <div class="tool-card">
+    <div class="tool-keybox">
+      This tool calls Claude directly from your browser, so it needs an Anthropic API key to run. Get one at
+      <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> — it's used only in your browser and never stored or sent anywhere else.
+      <input id="apiKey" type="password" placeholder="sk-ant-...">
+    </div>
+    <textarea id="agendaInput" rows="6" placeholder="Paste a council agenda item or clause here, e.g. from a Fort Erie council meeting minutes PDF..."></textarea>
+    <div class="tool-row">
+      <button class="btn btn-primary" id="translateBtn">Translate agenda item</button>
+      <button class="btn btn-ghost" id="sampleBtn">Use sample</button>
+    </div>
+    <div id="translator-results"></div>
+    <div class="verify-note">This is an AI-assisted translation, not legal advice. Always check the original agenda or minutes before acting on a decision, especially anything involving a deadline, dollar amount, or legal threshold.</div>
+  </div>
+</section>
+
+<div class="paint-bar thin"></div>
+
+<section id="glossary">
+  <div class="section-label">// GLOSSARY</div>
+  <h2 class="section-title">The words council uses.</h2>
+  <p class="lede">A handful of terms that show up constantly in small town and city council agendas, wherever you live.</p>
+  <div class="glossary-grid">
+    <div class="glossary-item"><div class="term">By-law</div><div class="def">A local law passed by council. Covers everything from noise rules to zoning to parking.</div></div>
+    <div class="glossary-item"><div class="term">Zoning amendment</div><div class="def">A change to what's allowed to be built on a specific piece of land, e.g. allowing an apartment where only houses were permitted before.</div></div>
+    <div class="glossary-item"><div class="term">Committee of the whole</div><div class="def">All council members meeting as a committee before a formal vote, usually where the real debate happens.</div></div>
+    <div class="glossary-item"><div class="term">Consent agenda</div><div class="def">A batch of routine items voted on together with no individual discussion, unless a council member asks to pull one out.</div></div>
+    <div class="glossary-item"><div class="term">Public consultation</div><div class="def">A required period where residents can comment on a proposal before council votes, often underused because few people know it's happening.</div></div>
+  </div>
+</section>
+
+<div class="paint-bar thin"></div>
+
+<section id="vote">
+  <div class="section-label">// HOW TO VOTE</div>
+  <h2 class="section-title">Make sure your vote counts.</h2>
+  <p class="lede">Ontario's municipal elections are run separately from provincial and federal ones, by each municipality's own Clerk's office, using a voters' list maintained by MPAC. Here's what to actually do before October.</p>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Check you're on the voters' list</h3>
+      <p>Ontario municipal elections use the MPAC voters' list, not Elections Ontario's. Use MPAC's Voter Look-Up tool to confirm you're registered and your info is correct, or add yourself if you're not on it yet.</p>
+      <a class="issue-link" href="https://www.voterlookup.ca" target="_blank">Check MPAC Voter Look-Up →</a>
+    </div>
+    <div class="about-card">
+      <h3>Key 2026 dates</h3>
+      <p>Nominations for candidates close August 21, 2026. Ontario municipal elections are held on the fourth Monday of October by provincial law, which lands on October 26, 2026 this year. Confirm exact local dates and advance voting options with your own municipality's Clerk's office.</p>
+    </div>
+    <div class="about-card">
+      <h3>Provincial elections vs. municipal elections</h3>
+      <p>Elections Ontario runs provincial elections and maintains its own separate voters' list. For municipal races like Fort Erie's mayor and council, your municipality's Clerk's office is the authority, not Elections Ontario. If you're also updating your address for provincial voting, do it in both places.</p>
+      <a class="issue-link" href="https://www.elections.on.ca" target="_blank">Elections Ontario (provincial) →</a>
+    </div>
+    <div class="about-card">
+      <h3>Get a reminder before election day</h3>
+      <p>Subscribe below and we'll make sure you don't miss key dates, advance voting windows, or candidate coverage before October 26.</p>
+      <a class="issue-link" href="#subscribe">Subscribe for reminders →</a>
+    </div>
+  </div>
+</section>
+
+<div class="paint-bar thin"></div>
+
+<section id="street-level">
+  <div class="spotlight-banner">A recurring feature</div>
+  <div class="section-label">// STREET LEVEL</div>
+  <h2 class="section-title">The people making this town better.</h2>
+  <p class="lede">Not every good thing happening here starts with a council vote. Street Level steps away from the ballot to spotlight the people already building the kind of community the election coverage is trying to protect: small business owners, organizers, students, artists, and neighbours doing something worth knowing about.</p>
+
+  <div class="spotlight-grid">
+    <div class="spotlight-card">
+      <div class="tag">Coming soon</div>
+      <h3>Who's building something here right now</h3>
+      <p>First Street Level profile drops soon.</p>
+    </div>
+  </div>
+
+  <div class="tip-line">
+    <a class="btn btn-ghost" href="mailto:hello@curbsidepolicy.ca?subject=Suggestion for Curbside Policy">Suggest a candidate, town, or feature →</a>
+  </div>
+</section>
+
+<div class="paint-bar"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div>
+
+<section class="subscribe" id="subscribe">
+  <div class="section-label">// GET EACH ISSUE</div>
+  <h2 class="section-title">Don't miss a candidate.</h2>
+  <p class="lede">One dispatch, roughly every week or two, straight to your inbox. No spam, no filler, just who's running and what they actually stand for.</p>
+  <form class="subscribe-form" onsubmit="event.preventDefault(); window.open('https://substack.com', '_blank');">
+    <input type="email" placeholder="you@email.com" required>
+    <button class="btn btn-primary" type="submit">Subscribe</button>
+  </form>
+  <p class="subscribe-note">Replace this form's action with your live Substack embed once your publication is set up.</p>
+</section>
+
+<footer>
+  <div class="foot-brand">curbside<span class="hi">policy</span></div>
+  <div class="foot-meta">Ontario, Canada &middot; Est. 2026</div>
+</footer>
+
+<script>
+const sampleAgendaText = "THAT Report CDS-2026-14 respecting a proposed Zoning By-law Amendment to permit a reduction in the minimum rear yard setback from 7.5 metres to 4.2 metres for the lands municipally known as 88 Central Avenue, BE RECEIVED, and further THAT By-law 2026-091 BE ENACTED accordingly.";
+document.getElementById('sampleBtn').onclick = () => { document.getElementById('agendaInput').value = sampleAgendaText; };
+
+async function translateAgenda() {
+  const text = document.getElementById('agendaInput').value.trim();
+  const key = document.getElementById('apiKey').value.trim();
+  const town = 'Fort Erie';
+  const results = document.getElementById('translator-results');
+  if (!text) return;
+  if (!key) {
+    results.innerHTML = '<p class="result-error">Enter your Anthropic API key above first.</p>';
+    return;
+  }
+  results.innerHTML = '<p class="result-muted">Translating...</p>';
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [{
+          role: "user",
+          content: "You translate dense municipal council agenda language into plain, youth-accessible English for a Niagara Region resident. Municipality: " + town + ". Respond with ONLY raw JSON, no markdown fences, no preamble. Schema: {\"headline\": string (under 12 words, plain language), \"whats_decided\": string (1-2 sentences), \"why_it_matters\": string (1-2 sentences, resident-focused), \"how_to_weigh_in\": string (1 sentence, practical)}. Agenda text: " + text
+        }]
+      })
+    });
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(errText);
+    }
+    const data = await response.json();
+    let raw = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    raw = raw.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(raw);
+    results.innerHTML = `
+      <div class="result-card">
+        <div class="result-tag">plain language</div>
+        <div class="result-headline">${parsed.headline}</div>
+        <div class="result-field"><div class="label">what's being decided</div><div class="value">${parsed.whats_decided}</div></div>
+        <div class="result-field"><div class="label">why it matters to you</div><div class="value">${parsed.why_it_matters}</div></div>
+        <div class="result-field"><div class="label">how to weigh in</div><div class="value">${parsed.how_to_weigh_in}</div></div>
+      </div>`;
+  } catch (e) {
+    results.innerHTML = '<p class="result-error">Could not translate that clause. Check your API key, or try shortening the text.</p>';
+  }
+}
+document.getElementById('translateBtn').onclick = translateAgenda;
+</script>
+
+</body>
+</html>

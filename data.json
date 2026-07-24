@@ -1,0 +1,77 @@
+{
+  "towns": [
+    {
+      "slug": "fort-erie",
+      "name": "Fort Erie",
+      "election_status": "active",
+      "nominations_close": "2026-08-21",
+      "seats": [
+        { "role": "Mayor", "contested": false, "candidates": ["Wayne Redekop"] },
+        { "role": "Ward 1 Councillor", "contested": false, "candidates": [] },
+        { "role": "Ward 2 Councillor", "contested": false, "candidates": [] },
+        { "role": "Ward 3 Councillor", "contested": false, "candidates": [] },
+        { "role": "Ward 4 Councillor", "contested": false, "candidates": [] },
+        { "role": "Ward 5 Councillor", "contested": true, "candidates": ["Tom Lewis", "Thomas Mete", "Scott Boumeester"] },
+        { "role": "Ward 6 Councillor", "contested": false, "candidates": [] }
+      ]
+    },
+    {
+      "slug": "niagara-falls",
+      "name": "Niagara Falls",
+      "election_status": "coming_soon",
+      "nominations_close": "2026-08-21",
+      "seats": []
+    },
+    {
+      "slug": "st-catharines",
+      "name": "St. Catharines",
+      "election_status": "coming_soon",
+      "nominations_close": "2026-08-21",
+      "seats": []
+    },
+    {
+      "slug": "welland",
+      "name": "Welland",
+      "election_status": "coming_soon",
+      "nominations_close": "2026-08-21",
+      "seats": []
+    },
+    {
+      "slug": "niagara-on-the-lake",
+      "name": "Niagara-on-the-Lake",
+      "election_status": "coming_soon",
+      "nominations_close": "2026-08-21",
+      "seats": []
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Wayne Redekop",
+      "town": "fort-erie",
+      "seat": "Mayor",
+      "incumbent": true,
+      "interview_status": "scheduled"
+    },
+    {
+      "name": "Tom Lewis",
+      "town": "fort-erie",
+      "seat": "Ward 5 Councillor",
+      "incumbent": true,
+      "interview_status": "scheduled"
+    },
+    {
+      "name": "Thomas Mete",
+      "town": "fort-erie",
+      "seat": "Ward 5 Councillor",
+      "incumbent": false,
+      "interview_status": "requested"
+    },
+    {
+      "name": "Scott Boumeester",
+      "town": "fort-erie",
+      "seat": "Ward 5 Councillor",
+      "incumbent": false,
+      "interview_status": "requested"
+    }
+  ]
+}
